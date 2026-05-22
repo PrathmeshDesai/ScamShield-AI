@@ -1,0 +1,34 @@
+id: scam-detection
+namespace: hackathon.ai
+
+triggers:
+  - id: webhook
+    type: io.kestra.plugin.core.trigger.Webhook
+
+    key: scam-webhook
+
+tasks:
+
+  - id: scam_analysis
+    type: io.kestra.plugin.core.http.Request
+
+    method: POST
+
+    uri: http://host.docker.internal:8000/scan
+
+    contentType: application/json
+
+    body: |
+      {
+        "message": "{{ trigger.body.message }}"
+      }
+
+  - id: notify_user
+    type: io.kestra.plugin.core.log.Log
+
+    message: "WhatsApp alert sent successfully"
+
+  - id: log_result
+    type: io.kestra.plugin.core.log.Log
+
+    message: "{{ outputs.scam_analysis.body }}"

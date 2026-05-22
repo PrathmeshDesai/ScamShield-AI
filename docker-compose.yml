@@ -1,0 +1,17 @@
+services:
+
+  kestra:
+    image: kestra/kestra:latest
+
+    container_name: kestra
+
+    command: server local
+
+    ports:
+      - "8080:8080"
+
+    volumes:
+      - kestra-data:/app/storage
+
+volumes:
+  kestra-data:
